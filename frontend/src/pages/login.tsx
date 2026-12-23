@@ -12,7 +12,7 @@ export const Login: React.FC<LoginFormProps> = ({
   onSubmit,
   onForgotPassword,
   onGoogleLogin,
-  onFacebookLogin,
+//   onFacebookLogin,
   onSignUp,
 }) => {
   const [email, setEmail] = useState("");
@@ -143,7 +143,7 @@ export const Login: React.FC<LoginFormProps> = ({
             <span>Google</span>
           </button>
 
-          <button
+          {/* <button
             type="button"
             onClick={onFacebookLogin}
             className="flex h-12.5 items-center justify-center gap-2.5 rounded-xl border border-[#E5E7EB] bg-white text-[14px] font-semibold text-[#111827] transition hover:bg-[#F9FAFB] active:scale-[0.99]"
@@ -155,7 +155,7 @@ export const Login: React.FC<LoginFormProps> = ({
               />
             </svg>
             <span>Facebook</span>
-          </button>
+          </button> */}
         </div>
 
         {/* Sign up footer */}
