@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useGoogleLogin } from "@react-oauth/google";
 
 interface LoginFormProps {
   onSubmit?: (data: { email: string; password: string }) => void;
@@ -11,8 +12,8 @@ interface LoginFormProps {
 export const Login: React.FC<LoginFormProps> = ({
   onSubmit,
   onForgotPassword,
-  onGoogleLogin,
-  onFacebookLogin,
+  // onGoogleLogin,
+//   onFacebookLogin,
   onSignUp,
 }) => {
   const [email, setEmail] = useState("");
@@ -22,6 +23,15 @@ export const Login: React.FC<LoginFormProps> = ({
     e.preventDefault();
     onSubmit?.({ email, password });
   };
+  const googleLogin = useGoogleLogin({
+    flow:"auth-code",
+    onSuccess: async ({code})=>{
+      // axios backend api
+      console.log(code)
+    },
+    onError: ()=> console.error('login failed')
+  }
+  )
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-white px-4 py-12">
@@ -119,7 +129,7 @@ export const Login: React.FC<LoginFormProps> = ({
         <div className="grid grid-cols-2 gap-3.5">
           <button
             type="button"
-            onClick={onGoogleLogin}
+            onClick={googleLogin}
             className="flex h-12.5 items-center justify-center gap-2.5 rounded-xl border border-[#E5E7EB] bg-white text-[14px] font-semibold text-[#111827] transition hover:bg-[#F9FAFB] active:scale-[0.99]"
           >
             <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
@@ -143,7 +153,7 @@ export const Login: React.FC<LoginFormProps> = ({
             <span>Google</span>
           </button>
 
-          <button
+          {/* <button
             type="button"
             onClick={onFacebookLogin}
             className="flex h-12.5 items-center justify-center gap-2.5 rounded-xl border border-[#E5E7EB] bg-white text-[14px] font-semibold text-[#111827] transition hover:bg-[#F9FAFB] active:scale-[0.99]"
@@ -155,7 +165,7 @@ export const Login: React.FC<LoginFormProps> = ({
               />
             </svg>
             <span>Facebook</span>
-          </button>
+          </button> */}
         </div>
 
         {/* Sign up footer */}
